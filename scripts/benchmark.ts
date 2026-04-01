@@ -6,7 +6,7 @@
  */
 
 import { readFileSync, rmSync, existsSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { resolve } from "node:path";
 
 import { compose, record, createLogger, LogLevel } from "@tuireel/core";
 import type { TuireelConfig, TimelineData } from "@tuireel/core";

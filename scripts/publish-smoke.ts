@@ -185,7 +185,7 @@ function assertInstalledPackageMatchesTarball(options: {
     if (expectedValue !== actualValue) {
       mismatches.push(
         [
-          `exports value mismatch for \"${exportKey}\"`,
+          `exports value mismatch for "${exportKey}"`,
           `expected: ${expectedValue}`,
           `actual: ${actualValue}`,
         ].join("\n"),

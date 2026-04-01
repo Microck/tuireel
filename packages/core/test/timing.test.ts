@@ -49,7 +49,7 @@ function expectedDelay(
     multiplier += extras?.punctuationExtra ?? 0.22;
   }
 
-  if (/[\/_.-]/.test(previousChar)) {
+  if (/[/_.-]/.test(previousChar)) {
     multiplier += extras?.previousPathSepExtra ?? 0.06;
   }
 
