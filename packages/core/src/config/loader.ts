@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 
 import { parse as parseJsonc, printParseErrorCode, type ParseError } from "jsonc-parser";
-import { ZodError } from "zod";
+import type { ZodError } from "zod";
 
 import { resolveDeliveryProfile } from "../delivery-profiles/resolve.js";
 import { resolvePreset } from "../presets/resolve.js";

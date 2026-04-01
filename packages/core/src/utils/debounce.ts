@@ -1,4 +1,4 @@
-export function debounce<T extends (...args: any[]) => any>(fn: T, ms: number): T {
+export function debounce<T extends (...args: unknown[]) => unknown>(fn: T, ms: number): T {
   let timer: ReturnType<typeof setTimeout> | undefined;
 
   return ((...args: Parameters<T>) => {

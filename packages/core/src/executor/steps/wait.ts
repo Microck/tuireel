@@ -1,4 +1,4 @@
-import { TuireelSession } from "../../session.js";
+import type { TuireelSession } from "../../session.js";
 
 export async function waitStep(
   session: TuireelSession,

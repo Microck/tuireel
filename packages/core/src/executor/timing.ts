@@ -48,7 +48,7 @@ export function charDelay(
     multiplier += profile?.punctuationExtra ?? 0.22;
   }
 
-  if (/[\/_.-]/.test(previousChar)) {
+  if (/[/_.-]/.test(previousChar)) {
     multiplier += profile?.pathSepExtra ?? 0.06;
   }
 

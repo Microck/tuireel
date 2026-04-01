@@ -1,6 +1,6 @@
 import type { Key } from "tuistory";
 
-import { TuireelSession } from "../../session.js";
+import type { TuireelSession } from "../../session.js";
 
 function parseKeyInput(key: string): Key | Key[] {
   const keys = key
