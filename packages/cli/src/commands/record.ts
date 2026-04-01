@@ -30,7 +30,7 @@ function parseOutputFormat(value: string): OutputFormat {
   }
 
   throw new InvalidArgumentError(
-    `Invalid format \"${value}\". Expected one of: ${OUTPUT_FORMATS.join(", ")}.`,
+    `Invalid format "${value}". Expected one of: ${OUTPUT_FORMATS.join(", ")}.`,
   );
 }
 

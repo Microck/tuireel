@@ -1,6 +1,6 @@
 import type { CadenceProfile } from "../pacing/profiles.js";
 
-import { TuireelSession } from "../../session.js";
+import type { TuireelSession } from "../../session.js";
 import { charDelay, sleep } from "../timing.js";
 
 const DEFAULT_TYPE_SPEED_MS = 50;

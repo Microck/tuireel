@@ -38,14 +38,14 @@ function parseOutputFormat(value: string): OutputFormat {
   }
 
   throw new InvalidArgumentError(
-    `Invalid format \"${value}\". Expected one of: ${OUTPUT_FORMATS.join(", ")}.`,
+    `Invalid format "${value}". Expected one of: ${OUTPUT_FORMATS.join(", ")}.`,
   );
 }
 
 function parseCursorSize(value: string): number {
   const parsed = Number(value);
   if (!Number.isFinite(parsed) || parsed <= 0) {
-    throw new InvalidArgumentError(`Invalid cursor size \"${value}\". Expected a positive number.`);
+    throw new InvalidArgumentError(`Invalid cursor size "${value}". Expected a positive number.`);
   }
 
   return Math.round(parsed);
