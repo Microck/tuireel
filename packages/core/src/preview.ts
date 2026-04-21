@@ -141,6 +141,14 @@ async function createPreviewSession(config: {
   }
 }
 
+/**
+ * Preview a tuireel configuration by running it interactively.
+ *
+ * Launches the terminal session defined in the config and executes
+ * the steps in real-time so the user can verify the recording flow.
+ *
+ * @param config - The tuireel configuration to preview.
+ */
 export async function preview(config: TuireelConfig): Promise<void> {
   const launchCommand = getLaunchCommand(config);
   const resolvedTheme = config.theme ? resolveTheme(config.theme) : undefined;

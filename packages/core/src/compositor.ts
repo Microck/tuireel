@@ -30,6 +30,7 @@ const DEFAULT_FORMAT: OutputFormat = "mp4";
 const FRAME_FILENAME_PATTERN = "%06d.jpg";
 const JPEG_QUALITY = 90;
 
+/** Options for composing a video from recorded frames. */
 export interface ComposeOptions {
   format?: OutputFormat;
   cursorConfig?: CursorConfig;
@@ -228,6 +229,16 @@ async function encodeFrames(options: EncodeFramesOptions): Promise<void> {
   );
 }
 
+/**
+ * Compose a video from recorded terminal frames.
+ *
+ * Renders cursor and HUD overlays onto captured frames, then encodes
+ * the result into the specified output format (mp4, webm, or gif).
+ *
+ * @param sessionDir - Path to the recorded session directory.
+ * @param outputPath - Destination path for the output video.
+ * @param options - Composition options (format, cursor, HUD, sound).
+ */
 export async function compose(
   rawVideoPath: string,
   timelineData: TimelineData,

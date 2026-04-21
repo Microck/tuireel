@@ -13,6 +13,11 @@ import { registerPreviewCommand } from "./commands/preview.js";
 import { registerRecordCommand } from "./commands/record.js";
 import { registerValidateCommand } from "./commands/validate.js";
 
+/**
+ * Create the tuireel CLI program with all registered commands.
+ *
+ * @returns A configured Commander.js Command instance.
+ */
 export function createProgram(): Command {
   const program = new Command();
 
@@ -40,6 +45,11 @@ export function createProgram(): Command {
   return program;
 }
 
+/**
+ * Run the tuireel CLI with the given arguments.
+ *
+ * @param argv - Command-line arguments. Defaults to process.argv.
+ */
 export async function runCli(argv: string[] = process.argv): Promise<void> {
   const program = createProgram();
   await program.parseAsync(argv);

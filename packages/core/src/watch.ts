@@ -59,6 +59,15 @@ async function runRecordCycle(configPath: string, options: WatchAndRecordOptions
   }
 }
 
+/**
+ * Watch for file changes and re-record on modification.
+ *
+ * Monitors the specified config file and automatically re-runs
+ * the recording pipeline whenever the file is saved.
+ *
+ * @param configPath - Path to the tuireel config file to watch.
+ * @param options - Recording and watch options.
+ */
 export async function watchAndRecord(
   configPath: string,
   options: WatchAndRecordOptions = {},

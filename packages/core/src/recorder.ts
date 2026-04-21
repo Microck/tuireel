@@ -217,10 +217,20 @@ async function captureInitialFrame(session: TuireelSession): Promise<Buffer> {
   }
 }
 
+/** Options for the record command. */
 export interface RecordOptions {
   logger?: Logger;
 }
 
+/**
+ * Record a scripted TUI session and produce a video.
+ *
+ * Launches a terminal, executes the configured steps, captures frames,
+ * and composites the result into a polished demo video.
+ *
+ * @param config - The tuireel configuration defining steps and settings.
+ * @param options - Recording options (fps, frame size, etc.).
+ */
 export async function record(config: TuireelConfig, options: RecordOptions = {}): Promise<void> {
   const { createSession } = await import("./session.js");
   const log = options.logger ?? createLogger();

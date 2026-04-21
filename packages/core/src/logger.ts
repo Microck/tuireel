@@ -5,6 +5,10 @@ export enum LogLevel {
   debug = 3,
 }
 
+/**
+ * Structured logger with configurable log levels.
+ * Used throughout tuireel for consistent diagnostic output.
+ */
 export class Logger {
   private readonly level: LogLevel;
   private stepCount = 0;
@@ -63,6 +67,12 @@ export class Logger {
   }
 }
 
+/**
+ * Create a new Logger instance.
+ *
+ * @param level - The minimum log level to output. Defaults to silent.
+ * @returns A configured Logger instance.
+ */
 export function createLogger(level: LogLevel = LogLevel.silent): Logger {
   return new Logger(level);
 }

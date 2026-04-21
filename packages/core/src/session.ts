@@ -4,6 +4,7 @@ import { launchTerminal, type Key, type Session } from "tuistory";
 import { getTerminalEnvOverrides, getTerminalResponses } from "./terminal-responder.js";
 import type { ThemeConfig } from "./themes/schema.js";
 
+/** Configuration for creating a tuireel recording session. */
 export interface SessionConfig {
   command: string;
   cols?: number;
@@ -109,6 +110,10 @@ export function buildScreenshotRenderOptions(options: {
   return renderOptions;
 }
 
+/**
+ * Represents an active terminal recording session.
+ * Manages the terminal process, frame capture, and step execution lifecycle.
+ */
 export class TuireelSession {
   private readonly session: Session;
 
@@ -222,6 +227,12 @@ export class TuireelSession {
   }
 }
 
+/**
+ * Create and initialize a new tuireel recording session.
+ *
+ * @param config - Session configuration including command and capture settings.
+ * @returns An initialized TuireelSession ready for step execution.
+ */
 export async function createSession(config: SessionConfig): Promise<TuireelSession> {
   const cols = config.cols ?? 80;
   const rows = config.rows ?? 24;

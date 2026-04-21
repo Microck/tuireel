@@ -50,11 +50,13 @@ type SoundEvent = {
   timeMs: number;
 };
 
+/** Configuration for a single sound effect. */
 export interface SfxConfig {
   click?: 1 | 2 | 3 | 4 | string;
   key?: 1 | 2 | 3 | 4 | string;
 }
 
+/** Configuration for the sound system (music + SFX). */
 export interface SoundConfig {
   effects?: SfxConfig;
   track?: string;
@@ -123,6 +125,7 @@ function isSoundType(value: unknown): value is SoundType {
   return value === "click" || value === "key";
 }
 
+/** Resolve the filesystem path for a named sound effect. */
 export function resolveSfxPath(
   value: 1 | 2 | 3 | 4 | string | undefined,
   prefix: SoundType,
@@ -138,6 +141,7 @@ export function resolveSfxPath(
   return resolve(ASSETS_DIR, `${prefix}-${value}.mp3`);
 }
 
+/** Verify and return paths for all required sound asset files. */
 export function ensureSoundAssets(sfx?: SfxConfig): {
   clickPath: string;
   keyPath: string;
@@ -148,6 +152,7 @@ export function ensureSoundAssets(sfx?: SfxConfig): {
   };
 }
 
+/** Extract sound events from the timeline data. */
 export function extractSoundEvents(timeline: Pick<TimelineData, "events">): SoundEvent[] {
   return timeline.events
     .filter((event) => isSoundType(event.type))
@@ -157,6 +162,7 @@ export function extractSoundEvents(timeline: Pick<TimelineData, "events">): Soun
     }));
 }
 
+/** Build ffmpeg arguments for mixing two audio tracks. */
 export function buildAudioMixArgs(
   videoInput: string,
   events: SoundEvent[],
@@ -206,6 +212,7 @@ export function buildAudioMixArgs(
   };
 }
 
+/** Mix two labeled audio tracks into a single output. */
 export function mixAudioTracks(leftLabel: string, rightLabel: string, outputLabel: string): string {
   return `[${leftLabel}][${rightLabel}]amix=inputs=2:normalize=0[${outputLabel}]`;
 }
@@ -230,6 +237,7 @@ function buildTrackFilter(
   ].join(",");
 }
 
+/** Build the full ffmpeg argument list for the audio pipeline. */
 export function buildFullAudioArgs(
   videoInput: string,
   events: SoundEvent[],
@@ -315,6 +323,7 @@ export function buildFullAudioArgs(
   };
 }
 
+/** Mux audio into an MP4 file, replacing any existing audio track. */
 export function finalizeMp4WithSound(
   ffmpegPath: string,
   tempVideo: string,
@@ -351,6 +360,7 @@ export function finalizeMp4WithSound(
   ]);
 }
 
+/** Mux audio into a WebM file, replacing any existing audio track. */
 export function finalizeWebmWithSound(
   ffmpegPath: string,
   tempVideo: string,
