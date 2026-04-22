@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  produce polished terminal demo videos from declarative configs.
+  Produce polished terminal demo videos from declarative configs.
 </p>
 
 <p align="center">
@@ -30,6 +30,31 @@ define steps in a jsonc config (typing, key presses, launches, waits, pauses) an
   <br>
   <em>watch tuireel capture a real opencode TUI flow at 1080p</em>
 </p>
+
+## features
+
+- **scripted terminal sessions** — define typing, key presses, waits, and launches in jsonc
+- **multi-format output** — encode to mp4, webm, or gif with configurable fps
+- **cursor overlays** — customizable cursor with size and style options
+- **keystroke hud** — on-screen display of pressed keys for demo clarity
+- **sound effects** — built-in key/click sounds (4 variants each) plus background music
+- **8 color themes** — catppuccin, dracula, tokyo night, nord, and more
+- **presets** — one-word config bundles (`polished`, `minimal`, `demo`, `silent`)
+- **delivery profiles** — named timing + readability targets (e.g. `readable-1080p`)
+- **multi-video configs** — batch multiple demos from a single config with shared defaults
+- **live preview** — run configs in a visible terminal without recording
+- **composite re-render** — update overlays on existing recordings without re-recording
+- **screenshot capture** — grab png snapshots at any step
+- **monorepo workspace** — pnpm + turborepo with `@tuireel/core` engine and `tuireel` cli
+
+
+## requirements
+
+| dependency | version | notes |
+|-----------|---------|-------|
+| [node.js](https://nodejs.org/) | 18+ | runtime |
+| [pnpm](https://pnpm.io/) | 10+ | package manager (`corepack enable`) |
+| [ffmpeg](https://ffmpeg.org/) | any | must be on `$PATH` for video encoding |
 
 ## quick start
 
@@ -335,6 +360,41 @@ three github actions workflows run on every push to `main` and on pull requests:
 | -------------------------------- | ---------------------------------------------------- |
 | [`tuireel`](packages/cli)        | cli interface for recording terminal demos           |
 | [`@tuireel/core`](packages/core) | recording engine, compositing pipeline, and overlays |
+
+## troubleshooting
+
+<details>
+<summary><strong>ffmpeg not found</strong></summary>
+
+ensure ffmpeg is installed and on your path:
+
+```bash
+ffmpeg -version
+# if missing: brew install ffmpeg (macos) / apt install ffmpeg (linux)
+```
+
+</details>
+
+<details>
+<summary><strong>pty spawn failures on linux</strong></summary>
+
+tuireel uses a virtual pty which requires `/dev/pts` support. this is standard on modern linux but may be missing in minimal containers. ensure your container has `devpts` mounted.
+
+</details>
+
+<details>
+<summary><strong>blank or corrupt video output</strong></summary>
+
+check that your `captureFps` is not higher than `fps`. the capture rate samples terminal state — if you capture faster than you render, frames may be duplicated or dropped. use a `deliveryProfile` for sensible defaults.
+
+</details>
+
+<details>
+<summary><strong>pnpm install fails with EUNSUPPORTEDPROTOCOL</strong></summary>
+
+this is a pnpm workspace monorepo. do not use `npm install` — use `pnpm install` instead. enable pnpm via corepack: `corepack enable && corepack prepare pnpm@latest --activate`.
+
+</details>
 
 ## contributing
 
