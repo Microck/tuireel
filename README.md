@@ -15,7 +15,6 @@
   <a href="https://nodejs.org/"><img src="https://img.shields.io/node/v/tuireel" alt="node version"></a>
 </p>
 
-<!-- assets/branding/banner.png -->
 
 ---
 
@@ -25,11 +24,35 @@ define steps in a jsonc config (typing, key presses, launches, waits, pauses) an
 
 [documentation](https://tuireel.micr.dev) | [github](https://github.com/Microck/tuireel)
 
-<p align="center">
-  <video src="assets/demos/opencode-demo.mp4" controls width="600"></video>
-  <br>
-  <em>watch tuireel capture a real opencode TUI flow at 1080p</em>
-</p>
+> **🎬 [Watch tuireel capture a real opencode TUI flow at 1080p](assets/demos/opencode-demo.mp4)**
+
+## features
+
+- **declarative configs** — define terminal demos in jsonc with type-safe step definitions and `$schema` autocompletion
+- **multi-format output** — render to mp4, webm, or gif with configurable fps and resolution
+- **visual presets** — polished, demo, minimal, and silent presets bundle theme, cursor, sound, and hud defaults
+- **delivery profiles** — named timing + readability bundles (e.g. `readable-1080p`) for consistent output
+- **8 built-in themes** — catppuccin, dracula, tokyo night, monokai, nord, and more
+- **sound effects** — built-in click and key press sounds with background music support
+- **cursor & hud overlays** — customizable cursor rendering and keystroke hud
+- **multi-video configs** — batch multiple demos from a single config with shared defaults
+- **screenshot steps** — capture png snapshots at any point during recording
+- **`$include` support** — share common setup sequences across configs
+
+## table of contents
+
+- [quick start](#quick-start)
+- [usage](#usage)
+- [step types](#step-types)
+- [config options](#config-options)
+- [presets](#presets)
+- [themes](#themes)
+- [sound effects](#sound-effects)
+- [development](#development)
+- [packages](#packages)
+- [contributing](#contributing)
+- [credits](#credits)
+- [license](#license)
 
 ## quick start
 
